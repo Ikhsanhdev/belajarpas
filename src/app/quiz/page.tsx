@@ -155,7 +155,11 @@ export default function QuizPage() {
                             type="button"
                             onClick={handlePrevious}
                             disabled={currentQuestion === 0}
-                            className="flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-slate-200 bg-white px-3 py-3 text-sm font-semibold text-blue-950"
+                            className={`flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full border px-3 py-3 text-sm font-semibold transition ${
+                                currentQuestion === 0
+                                    ? "cursor-not-allowed border-slate-200 bg-slate-100 text-slate-400"
+                                    : "border-slate-200 bg-white text-blue-950 hover:bg-slate-50"
+                            }`}
                         >
                             ← Sebelumnya
                         </button>
@@ -164,7 +168,11 @@ export default function QuizPage() {
                             type="button"
                             onClick={handleNext}
                             disabled={!selectedAnswer}
-                            className="flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-blue-600 px-3 py-3 text-sm font-semibold text-white"
+                            className={`flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full px-3 py-3 text-sm font-semibold transition ${
+                                !selectedAnswer
+                                    ? "cursor-not-allowed bg-slate-200 text-slate-400"
+                                    : "bg-blue-600 text-white hover:bg-blue-700"
+                            }`}
                         >
                             {currentQuestion === questions.length - 1
                                 ? "Selesai"
